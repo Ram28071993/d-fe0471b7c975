@@ -119,7 +119,7 @@ tr.site td{border-top:2px solid #ccc}
 .vc .t{font-size:12.5px;font-weight:600}.vc .m{font-size:11px;color:var(--mid)}
 .vc .sc{display:flex;align-items:baseline;gap:8px;margin-top:2px}.vc .sc b{font-size:30px;font-weight:500;line-height:1.1;color:var(--bc)}
 .vc .src{font-size:10.5px;line-height:1.35;color:var(--grey);margin-top:auto}.vc .src span{color:var(--mid)}
-.vg{position:relative;height:6px;border-radius:3px;background:linear-gradient(90deg,#00A2A6 0 37.5%,#F37021 37.5% 62.5%,#B42318 62.5% 100%);opacity:.85;margin:5px 0 3px}
+.vg{position:relative;height:6px;border-radius:3px;background:linear-gradient(90deg,#00A2A6 0 50%,#B42318 50% 100%);opacity:.85;margin:5px 0 3px}
 .vg i{position:absolute;top:-4px;width:3px;height:14px;background:#1f1f1f;border-radius:2px;transform:translateX(-50%)}
 .vb{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;color:#fff;line-height:1.5}.vb.pass{background:#00A2A6}.vb.review{background:#F37021}.vb.fail{background:#B42318}.vb.none{background:#A5A5A5}
 .vm td,.vm th{padding:3px 2px;font-size:11px;text-align:center}.vm td:first-child,.vm th:first-child{text-align:left;padding-right:8px}
@@ -159,7 +159,7 @@ tr.site td{border-top:2px solid #ccc}
    <p><span class="h-teal">Audited Landfill Diversion Rate:</span> uses where each load actually went and the contamination found in the audit; contaminated recycling sent to landfill counts as landfill.</p>
    <p><span class="h-teal">Raw Landfill Diversion Rate:</span> as reported by the contractors, before adjustments.</p>
    <p><span class="h-teal">Contamination rate:</span> contamination kg over the stream's net kg, per stream; never averaged across streams.</p>
-   <p><span class="h-teal">Data verification:</span> a stream is verified when at least one month matches a second source within 15% (NABERS framework); score = verified tonnes over total tonnes.</p>
+   <p><span class="h-teal">Data verification:</span> a stream is verified when at least one month matches a second source within 20% (NABERS framework); score = verified tonnes over total tonnes.</p>
    <p><span class="h-teal">Actual weight:</span> share of tonnes from a weighed source (weighbridge, onsite scale or weight report).</p>
    <p style="margin-top:10px;font-size:12px;color:var(--mid)">Use the Operators and Streams filters at the top right of each page; the buttons below move between pages.</p>
   </div>
@@ -281,7 +281,7 @@ tr.site td{border-top:2px solid #ccc}
    <ol class="vsteps">
     <li><b>Two sources per stream:</b> primary = the source used for the 12-month data; secondary = an independent record of the same collections.</li>
     <li><b>Monthly discrepancy</b> = |secondary − primary| / primary on each month's totals. A collector's record is matched to the scale one day apart.</li>
-    <li><b>Verified:</b> following the NABERS framework, a stream is verified when at least one month passes (<span class="vb pass">Pass</span> 15% or less). A stream with no secondary source fails.</li>
+    <li><b>Verified:</b> following the NABERS framework, a stream is verified when at least one month passes (<span class="vb pass">Pass</span> 20% or less; otherwise <span class="vb fail">Fail</span>). A stream with no secondary source fails.</li>
     <li><b>Final score</b> = tonnes of the verified streams / total 12-month tonnes.</li>
    </ol>
    <div style="font-size:12.5px;font-weight:600;margin:12px 0 4px">Notes</div>
@@ -689,8 +689,9 @@ function lb(L,i){
 
 // ================= DATA VERIFICATION (Waste Scanner method; monthly totals, weighted by primary)
 const VD=D.verification||[];
-const BAND={Pass:['pass','#00A2A6'],Review:['review','#F37021'],Fail:['fail','#B42318']};
-const bandOf=v=>v==null?null:v<=.15?'Pass':v<=.25?'Review':'Fail';
+const BAND={Pass:['pass','#00A2A6'],Fail:['fail','#B42318']};
+const PASS=.2; // Ram 23 Dec: NABERS framework, a month passes within 20%
+const bandOf=v=>v==null?null:v<=PASS?'Pass':'Fail';
 const metL=m=>/kg/i.test(m)?'Weight':'Bin counts';
 const unitV=(m,v)=>/kg/i.test(m)?k1(v/1000)+' t':k0(v)+' bins';
 const MLAB=m=>{const [y,mm]=m.split('-');return MON[+mm-1]+(mm==='12'||mm==='01'?' '+y.slice(2):'');};
@@ -699,7 +700,7 @@ const VST=['Mixed Recycling','CDS','Organics','General Waste','Paper & Cardboard
 R.ver=function(){
  const chk=VD.filter(r=>r.months&&r.months.length);
  const T=s=>sum(D.annual.filter(r=>r.stream===s||(s==='General Waste'&&r.stream==='General Waste (one-off skip)')),r=>r.tonnes_12m);
- const S=VST.map(s=>{const r=VD.find(x=>x.stream===s)||{},ms=r.months||[],np=ms.filter(m=>m.disc!=null&&m.disc<=.15).length;return {s,r,has:ms.length>0,np,n:ms.filter(m=>m.disc!=null).length,ok:np>0,t:T(s)};});
+ const S=VST.map(s=>{const r=VD.find(x=>x.stream===s)||{},ms=r.months||[],np=ms.filter(m=>m.disc!=null&&m.disc<=PASS).length;return {s,r,has:ms.length>0,np,n:ms.filter(m=>m.disc!=null).length,ok:np>0,t:T(s)};});
  const tot=ANN.t,vt=sum(S.filter(x=>x.ok),x=>x.t),sc=vt/tot;
  $('v_take').innerHTML=`Final verification score <b class="ok">${pct(sc)}</b>: ${S.filter(x=>x.ok).map(x=>(x.s==='CDS'?'CDS':LAB[x.s].toLowerCase())).join(', ').replace(/, ([^,]*)$/,' and $1')} are verified (at least one month passing); ${S.filter(x=>!x.ok).map(x=>(x.s==='CDS'?'CDS':LAB[x.s].toLowerCase())).join(' and ')} fail because there is no second source to check them against.`;
  $('v_cards').innerHTML=`<div class="vc" style="--bc:var(--teal);background:#F2FAFA"><div class="t">Final verification score</div><div class="m">Verified tonnes / total tonnes</div><div class="sc"><b style="font-size:40px">${pct(sc)}</b></div><div class="src">${k1(vt)} t of ${k1(tot)} t verified<br><span>12 months, weighted by each stream's tonnes</span></div></div>`+
@@ -708,7 +709,7 @@ R.ver=function(){
    <div class="src">${x.has?`${x.np} of ${x.n} months pass`:(x.s==='General Waste'?'Not weighed on the onsite scale':'Bales are counted, not weighed')}<br><span>Weight in the score:</span> <b>${k1(x.t)} t</b> (${pct(x.t/tot)})${x.s==='General Waste'?'<br><span>incl. one-off skips</span>':''}</div></div>`;}).join('');
  // monthly breakdown
  const months=[...new Set(chk.flatMap(r=>r.months.map(m=>m.month)))].sort();
- $('v_mon').innerHTML=`<thead><tr><th>Check</th>${months.map(m=>`<th>${MLAB(m)}</th>`).join('')}<th>Months passing</th><th style="color:var(--mid)">Weighted, 12 months</th></tr></thead><tbody>`+chk.map((r,i)=>`<tr data-vi="${i}" class="${i===vSel?'on':''}"><td>${stTag(r.stream)} <span style="color:var(--mid)">${metL(r.metric).toLowerCase()}</span></td>${months.map(m=>{const x=r.months.find(q=>q.month===m);if(!x||x.disc==null)return '<td style="color:#bbb">–</td>';const bb=BAND[bandOf(x.disc)];return `<td class="c" style="background:${bb[1]}" title="${MLAB(m)}: primary ${unitV(r.metric,x.primary)}, secondary ${unitV(r.metric,x.secondary)}">${pct(x.disc)}</td>`;}).join('')}<td><b class="ok">${r.months.filter(m=>m.disc!=null&&m.disc<=.15).length} of ${r.months.filter(m=>m.disc!=null).length}</b></td><td style="color:var(--mid)">${pct(r.score)}</td></tr>`).join('')+'</tbody>';
+ $('v_mon').innerHTML=`<thead><tr><th>Check</th>${months.map(m=>`<th>${MLAB(m)}</th>`).join('')}<th>Months passing</th><th style="color:var(--mid)">Weighted, 12 months</th></tr></thead><tbody>`+chk.map((r,i)=>`<tr data-vi="${i}" class="${i===vSel?'on':''}"><td>${stTag(r.stream)} <span style="color:var(--mid)">${metL(r.metric).toLowerCase()}</span></td>${months.map(m=>{const x=r.months.find(q=>q.month===m);if(!x||x.disc==null)return '<td style="color:#bbb">–</td>';const bb=BAND[bandOf(x.disc)];return `<td class="c" style="background:${bb[1]}" title="${MLAB(m)}: primary ${unitV(r.metric,x.primary)}, secondary ${unitV(r.metric,x.secondary)}">${pct(x.disc)}</td>`;}).join('')}<td><b class="ok">${r.months.filter(m=>m.disc!=null&&m.disc<=PASS).length} of ${r.months.filter(m=>m.disc!=null).length}</b></td><td style="color:var(--mid)">${pct(r.score)}</td></tr>`).join('')+'</tbody>';
  $('v_mon').querySelectorAll('[data-vi]').forEach(t=>t.onclick=()=>{vSel=+t.dataset.vi;R.ver();});
  // chart: primary vs secondary by month, discrepancy on top
  const r=chk[vSel]; if(!r){$('v_chart').innerHTML='';return;}
