@@ -159,7 +159,7 @@ tr.site td{border-top:2px solid #ccc}
    <p><span class="h-teal">Audited Landfill Diversion Rate:</span> based on where each load actually went and the contamination found in the audit. Contaminated recycling tipped as general waste does not count as diverted.</p>
    <p><span class="h-teal">Raw Landfill Diversion Rate:</span> as reported by the contractors, before adjustments.</p>
    <p><span class="h-teal">Contamination rate:</span> kg of contamination divided by the stream's net kg. It is calculated per stream and never averaged across streams.</p>
-   <p><span class="h-teal">Data verification:</span> a stream is verified when at least one month matches a second source within 20% (NABERS framework). The score is the verified tonnes divided by the total tonnes.</p>
+   <p data-ver><span class="h-teal">Data verification:</span> a stream is verified when at least one month matches a second source within 20% (NABERS framework). The score is the verified tonnes divided by the total tonnes.</p>
    <p><span class="h-teal">Actual weight:</span> share of tonnes from a weighed source (weighbridge, onsite scale or weight report).</p>
    <p style="margin-top:10px;font-size:12px;color:var(--mid)">Use the Operators and Streams filters at the top right of each page. The buttons below move between pages.</p>
   </div>
@@ -251,10 +251,10 @@ tr.site td{border-top:2px solid #ccc}
  <p class="take" id="a_take"></p>
  <div class="body" style="grid-template-columns:430px 1fr">
   <div style="display:flex;flex-direction:column;gap:12px;min-height:0">
-   <div style="flex:none;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:8px">
+   <div style="flex:none;display:grid;grid-template-columns:1.6fr 1fr;gap:8px" id="a_kpis">
     <div class="card kpi" style="--bc:var(--teal)"><div class="l">Audited Landfill Diversion Rate</div><div class="v" style="font-size:44px" id="a_arr"></div></div>
     <div class="card kpi"><div class="l">Actual weight coverage</div><div class="v" style="font-size:26px" id="a_act"></div></div>
-    <div class="card kpi"><div class="l">Data verification score</div><div class="v" style="font-size:26px" id="a_vsc"></div></div>
+    <div class="card kpi" data-ver><div class="l">Data verification score</div><div class="v" style="font-size:26px" id="a_vsc"></div></div>
    </div>
    <div class="note" id="a_aw" style="flex:none;margin-top:-4px"></div>
    <div class="card" style="flex:1"><h3>Top contributors</h3><div id="a_con"></div></div>
@@ -611,7 +611,7 @@ const CLS={mrf:['#00A2A6','Went to the MRF (Visy)'],rep:['#F9B07F','Reported con
 R.annual=function(){
  const A=Object.fromEntries(D.annual.map(r=>[r.stream,r]));
  $('a_take').innerHTML=`Over 12 months (December 2025 to November 2026) SOH produced <b>${k1(ANN.t)} t</b>. Once the mixed recycling loads that were tipped as general waste and the contamination found in the audit are taken into account, <b>${pct(ANN.adj/ANN.t)}</b> was diverted from landfill (${k1(ANN.adj)} t). The other ${k1(ANN.t-ANN.adj)} t was tipped as general waste.`;
- $('a_arr').textContent=pct(ANN.adj/ANN.t);$('a_act').textContent=pct(ANN.act/ANN.t);$('a_vsc').textContent=pct(verScore().sc);
+ $('a_arr').textContent=pct(ANN.adj/ANN.t);$('a_act').textContent=pct(ANN.act/ANN.t);if(SHOW_VER)$('a_vsc').textContent=pct(verScore().sc);
  $('a_aw').textContent=`Cardboard bales are calculated from bale counts (0% actual weight) and part of the general waste from lift counts.`;
  const sh=s=>A[s].adjusted_recycled_t/A[s].tonnes_12m;
  const cc=D.composition.filter(r=>r.stream==='CDS'),cdsT=sum(cc,r=>r.kg),gl=sum(cc.filter(r=>r.category==='Glass'),r=>r.kg);
@@ -744,7 +744,8 @@ function go(p){if(!SHOW_VER&&p==='ver')p='home';cur=p;document.querySelectorAll(
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 Object.keys(F).forEach(buildFilters);
 addEventListener('resize',()=>{fit();});fit();
-if(!SHOW_VER){document.querySelectorAll('[data-ver]').forEach(e=>e.remove());const vp=document.querySelector('.page[data-p="ver"]');if(vp)vp.remove();}
+if(!SHOW_VER){document.querySelectorAll('[data-ver]').forEach(e=>e.remove());}else{$('a_kpis').style.gridTemplateColumns='1.5fr 1fr 1fr';}
+if(!SHOW_VER){const vp=document.querySelector('.page[data-p="ver"]');if(vp)vp.remove();}
 const h0=(location.hash||'').slice(1);go(R[h0]&&(SHOW_VER||h0!=='ver')?h0:'home');
 window.SOH_go=go;
 })();
