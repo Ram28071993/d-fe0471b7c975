@@ -156,12 +156,12 @@ tr.site td{border-top:2px solid #ccc}
    <div class="h-orange" style="margin-top:14px">Framework</div>
    <p><span class="h-teal">Audit night:</span> on Wednesday 16 December 2026 the audit team weighed the bins presented in each stream and sorted them by material. Weights are site totals for the night.</p>
    <p><span class="h-teal">Adjusted 12-month data:</span> the contractors' collections from December 2025 to November 2026, corrected for where each load actually went and for the contamination found on the audit night.</p>
-   <p><span class="h-teal">Audited Landfill Diversion Rate:</span> uses where each load actually went and the contamination found in the audit; contaminated recycling sent to landfill counts as landfill.</p>
+   <p><span class="h-teal">Audited Landfill Diversion Rate:</span> based on where each load actually went and the contamination found in the audit. Contaminated recycling sent to landfill counts as landfill.</p>
    <p><span class="h-teal">Raw Landfill Diversion Rate:</span> as reported by the contractors, before adjustments.</p>
-   <p><span class="h-teal">Contamination rate:</span> contamination kg over the stream's net kg, per stream; never averaged across streams.</p>
-   <p><span class="h-teal">Data verification:</span> a stream is verified when at least one month matches a second source within 20% (NABERS framework); score = verified tonnes over total tonnes.</p>
+   <p><span class="h-teal">Contamination rate:</span> kg of contamination divided by the stream's net kg. It is calculated per stream and never averaged across streams.</p>
+   <p><span class="h-teal">Data verification:</span> a stream is verified when at least one month matches a second source within 20% (NABERS framework). The score is the verified tonnes divided by the total tonnes.</p>
    <p><span class="h-teal">Actual weight:</span> share of tonnes from a weighed source (weighbridge, onsite scale or weight report).</p>
-   <p style="margin-top:10px;font-size:12px;color:var(--mid)">Use the Operators and Streams filters at the top right of each page; the buttons below move between pages.</p>
+   <p style="margin-top:10px;font-size:12px;color:var(--mid)">Use the Operators and Streams filters at the top right of each page. The buttons below move between pages.</p>
   </div>
  </div>
 </section>
@@ -177,20 +177,20 @@ tr.site td{border-top:2px solid #ccc}
   <div class="card" style="grid-column:span 2"><h3>Net weight by stream, and how much of it is recyclable</h3>
    <div class="leg"><span><i style="background:var(--cds)"></i>Recyclable in that stream</span><span><i style="background:var(--red)"></i>Contamination</span></div>
    <div id="n_bars"></div>
-   <div class="note">Figure inside the teal bar = share recyclable in that stream (general waste: share that belongs in a recycling or organics stream); inside the red bar = contamination rate.</div>
+   <div class="note">Figure in the teal bar: share of the stream that is recyclable. For general waste, the share that could go to a recycling or organics stream.<br>Figure in the red bar: contamination rate.</div>
   </div>
   <div class="card" style="grid-column:span 2"><h3>Contamination by operator (recycling streams)</h3>
    <div class="leg"><span><i style="background:var(--mr)"></i>Mixed recycling</span><span><i style="background:var(--cds)"></i>CDS</span><span><i style="background:var(--org)"></i>Organics</span><span><i style="background:var(--cb)"></i>Cardboard bales</span><span><i class="hsw lg" style="background-color:var(--mr)"></i>Mixed recycling contamination</span><span><i class="hsw lg" style="background-color:var(--cds)"></i>CDS contamination</span><span><i class="hsw lg" style="background-color:var(--org)"></i>Organics contamination</span></div>
    <div id="n_ops"></div>
-   <div class="note">Bar = the operator's recycling streams by net kg; hatched = contamination in that stream, with the rate for mixed recycling and CDS (hover a segment for every rate). Never averaged across streams.</div>
+   <div class="note">Each bar shows the operator's recycling streams by net kg. The hatched part is contamination.<br>The % in it is the contamination rate, shown for mixed recycling and CDS. Hover a segment to see every rate.</div>
   </div>
   <div class="card" style="grid-column:span 2"><h3>By stream</h3>
    <table class="t2"><thead><tr><th>Stream</th><th>Bins</th><th>Net kg</th><th>Share</th><th>Recyclable</th><th>Contam.</th><th>Threshold</th><th class="l">Facility</th><th class="l">Collector</th></tr></thead><tbody id="n_st"></tbody></table>
-   <div class="note">Recyclable: share the facility accepts. *General waste: share that belongs in a recycling or organics stream. Threshold above which the facility is likely to reject the load (Visy 15%, Citizen Blue 15%, EarthPower 5%, Visy mill 5%).</div>
+   <div class="note">Recyclable: share the facility accepts.<br>* General waste: share that could go to a recycling or organics stream.<br>Threshold: above this, the facility is likely to reject the load (Visy 15%, Citizen Blue 15%, EarthPower 5%, Visy paper mill 5%).</div>
   </div>
   <div class="card" style="grid-column:span 2"><h3>Bins by operator</h3>
    <table class="tsm"><thead><tr><th>Operator</th><th>MR</th><th>CDS</th><th>Organics</th><th>Bales</th><th>GW</th><th>Total</th><th>Net kg</th><th>Share</th></tr></thead><tbody id="n_op"></tbody></table>
-   <div class="note">Share = operator net kg over the total for the filters picked. Contamination by operator is shown per stream above.</div>
+   <div class="note">Share: the operator's net kg as a share of the total for the filters picked.<br>Contamination by operator is shown per stream above.</div>
   </div>
  </div>
 </section>
@@ -200,9 +200,9 @@ tr.site td{border-top:2px solid #ccc}
  <p class="take" id="o_take"></p>
  <div class="body" style="grid-template-columns:1fr 1fr 1.2fr">
   <div class="card"><h3>Contamination rate by operator and stream</h3>
-   <div class="leg"><span><i style="background:rgba(0,162,166,.35)"></i>Under the facility threshold</span><span><i style="background:rgba(217,69,74,.6)"></i>Over the facility threshold</span><span style="color:var(--mid)">Darker = higher rate</span></div>
+   <div class="leg"><span><i style="background:rgba(0,162,166,.35)"></i>Under the facility threshold</span><span><i style="background:rgba(217,69,74,.6)"></i>Over the facility threshold</span><span style="color:var(--mid)">A darker colour means a higher rate</span></div>
    <table id="o_heat"></table>
-   <div class="note">Each cell shows the contamination rate, with the stream's net weight on the night below it.<br>Contamination rate = contamination kg divided by the stream's net kg.<br>Red cells are over the facility threshold: 15% for mixed recycling and CDS, 5% for organics and cardboard.<br>The site row combines all operators picked, one stream at a time.</div>
+   <div class="note">Each cell shows the contamination rate, with the stream's net weight on the night below it.<br>Contamination rate: contamination kg divided by the stream's net kg.<br>Red cells are over the facility threshold: 15% for mixed recycling and CDS, 5% for organics and cardboard.<br>The site row combines all operators picked, one stream at a time.</div>
   </div>
   <div class="card"><h3>Composition of each stream, by operator</h3>
    <div class="leg"><span><i style="background:var(--cds)"></i>Accepted</span><span><i style="background:var(--red)"></i>Contamination</span></div>
@@ -211,7 +211,7 @@ tr.site td{border-top:2px solid #ccc}
   </div>
   <div class="card"><h3>Audited bins per operator</h3>
    <table class="tsm"><thead><tr><th>Operator</th><th class="l">Stream</th><th>Bins</th><th>Gross kg</th><th>Net kg</th><th>kg/m³</th><th>Contam. kg</th><th>Rate</th></tr></thead><tbody id="o_aud"></tbody></table>
-   <div class="note">Net = gross minus the empty bin weight. kg/m³ = average bin density.</div>
+   <div class="note">Net kg: gross kg minus the empty bin weight.<br>kg/m³: average bin density.</div>
   </div>
  </div>
 </section>
@@ -233,15 +233,15 @@ tr.site td{border-top:2px solid #ccc}
   <div class="card"><div style="display:flex;align-items:center;gap:14px"><h3 id="f_t" style="margin:0">Where each material was, and where it should go</h3><div class="tg" id="f_view" style="margin:0 0 0 auto"><button data-fv="night" class="on">Waste assessment</button><button data-fv="12m">12-month data</button><button data-fv="week">Weekly average</button></div></div>
    <div class="leg" style="margin-top:6px"><span><i style="background:var(--teal)"></i>In the right stream</span><span><i style="background:var(--red)"></i>In the wrong stream</span><span><i style="background:var(--dry)"></i>Could go to dry waste (upgraded set-up)</span></div>
    <div id="f_sk" class="sk" style="flex:1;min-height:0"></div>
-   <div class="note" id="f_note">Left: the stream the material was presented in. Middle: material found. Right: the stream it should go to under the current contracts. Non-CDS glass found in mixed recycling stays in mixed recycling. Found anywhere else, it goes to CDS (Citizen Blue accepts it). Compostables, paper towel, soft plastics and composites go to general waste today; with the upgraded set-up a dry waste stream (PEF or waste-to-energy) could take them.</div>
+   <div class="note" id="f_note">Left: the stream the material was presented in. Middle: the material found. Right: the stream it should go to under the current contracts.<br>Non-CDS glass found in mixed recycling stays in mixed recycling. Found anywhere else, it goes to CDS (Citizen Blue accepts it).<br>Compostables, paper towel, soft plastics and composites go to general waste today. With the upgraded set-up, they could go to a dry waste stream sent to a dry waste facility.</div>
   </div>
   <div style="display:flex;flex-direction:column;gap:12px;min-height:0">
    <div class="card" style="flex:none"><h3>Landfill diversion, 12 months</h3>
     <div class="chips" style="margin-bottom:8px"><button class="chip on" data-setup="cur">Current set-up</button><button class="chip" data-setup="dry">Upgraded set-up (dry waste)</button></div>
     <div id="f_rates"></div>
    </div>
-   <div class="card" style="flex:none"><h3>Share of each stream that could be diverted</h3><div id="f_prr"></div><div class="note">Audit night composition, set-up picked above.</div></div>
-   <div class="card" style="flex:1"><h3>Stream it was in × stream it should go to (kg)</h3><table class="tsm fm" id="f_mat"></table><div class="note">Right = share already in the right stream.</div></div>
+   <div class="card" style="flex:none"><h3>Share of each stream that could be diverted</h3><div id="f_prr"></div><div class="note">Based on the audit night composition and the set-up picked above (current or upgraded).</div></div>
+   <div class="card" style="flex:1"><h3>Where the material was, and where it should have gone (kg)</h3><table class="tsm fm" id="f_mat"></table><div class="note">Each row is the bin it was found in. Each column is the stream it belongs in.<br>Right: share of the bin that was already in the correct stream.</div></div>
   </div>
  </div>
 </section>
@@ -272,22 +272,22 @@ tr.site td{border-top:2px solid #ccc}
  <p class="take" id="v_take"></p>
  <div class="body" style="grid-template-columns:1fr 430px;grid-template-rows:190px minmax(0,1fr)">
   <div id="v_cards" style="grid-column:span 2;display:grid;grid-template-columns:repeat(6,1fr);gap:12px;min-height:0"></div>
-  <div class="card"><div style="display:flex;align-items:center;gap:12px"><h3 style="margin:0">Monthly breakdown</h3><span style="font-size:11px;color:var(--mid)">click a row to chart it</span></div>
+  <div class="card"><div style="display:flex;align-items:center;gap:12px"><h3 style="margin:0">Monthly breakdown</h3><span style="font-size:11px;color:var(--mid)">Click a row to see it in the chart below.</span></div>
    <table class="vm" id="v_mon" style="margin-top:6px"></table>
    <div style="display:flex;align-items:center;gap:14px;margin-top:10px"><h3 id="v_ct" style="margin:0"></h3><div class="leg" style="margin:0" id="v_leg"></div></div>
    <div id="v_chart" style="flex:1;min-height:0"></div>
   </div>
   <div class="card"><h3>How the score is calculated</h3>
    <ol class="vsteps">
-    <li><b>Two sources per stream:</b> primary = the source used for the 12-month data; secondary = an independent record of the same collections.</li>
-    <li><b>Monthly discrepancy</b> = |secondary − primary| / primary on each month's totals. A collector's record is matched to the scale one day apart.</li>
-    <li><b>Verified:</b> following the NABERS framework, a stream is verified when at least one month passes (<span class="vb pass">Pass</span> 20% or less; otherwise <span class="vb fail">Fail</span>). A stream with no secondary source fails.</li>
-    <li><b>Final score</b> = tonnes of the verified streams / total 12-month tonnes.</li>
+    <li><b>Two sources per stream.</b> The primary source is the one used for the 12-month data. The secondary source is an independent record of the same collections.</li>
+    <li><b>Monthly discrepancy:</b> the difference between the two sources in a month, divided by the primary source. A collector's record is matched to the scale one day apart.</li>
+    <li><b>Verified:</b> following the NABERS framework, a stream is verified when at least one month passes. A month passes (<span class="vb pass">Pass</span>) when its discrepancy is 20% or less. Otherwise it fails (<span class="vb fail">Fail</span>). A stream with no secondary source fails.</li>
+    <li><b>Final score:</b> tonnes of the verified streams divided by the total 12-month tonnes.</li>
    </ol>
    <div style="font-size:12.5px;font-weight:600;margin:12px 0 4px">Notes</div>
    <ul class="vsteps" style="gap:5px;font-size:11.5px;line-height:1.45">
     <li>The NABERS framework verifies by bin lifts (units). A bin tally of the bins Quay Clean presents would meet this more accurately.</li>
-    <li>Mixed recycling is verified by weight. This is not an official method in the rules; NABERS may consider it case by case. It was the only way to check this stream.</li>
+    <li>Mixed recycling is verified by weight. This is not an official method in the rules. NABERS may consider it case by case. It was the only way to check this stream.</li>
     <li><b>To lift the score:</b> a bin tally for general waste and cardboard bales, and weighing the bales so they have actual weights.</li>
    </ul>
   </div>
@@ -393,7 +393,7 @@ R.night=function(){
  $('n_bins').textContent=wb; const vol=sum(D.bins.filter(r=>r.record_type==='Weighed bin'&&inF(Fp.op,r.operator)&&inF(Fp.st,r.stream)),r=>parseFloat(r.bin_size)||0)/1000;
  $('n_binsnote').textContent=`${k1(vol)} m³ of bins`+(bl?`, plus ${bl} cardboard bales shared by all operators`:'');
  $('n_kcont').innerHTML=a.filter(r=>r.rec).map(r=>`<div class="kl"><span>${stTag(r.s)}</span><b class="${r.over?'red':'ok'}">${pct(r.con)}</b></div>`).join('')||'<div class="note">No recycling streams picked.</div>';
- $('n_gw').textContent=gw?pct(gw.recyc):'–'; $('n_gwnote').textContent=gw?`Of ${k0(gw.net)} kg general waste: recyclables, CDS containers and food`:'General waste not picked';
+ $('n_gw').textContent=gw?pct(gw.recyc):'–'; $('n_gwnote').textContent=gw?`Share of the ${k0(gw.net)} kg of general waste that was recyclables, CDS containers or food`:'General waste not picked';
  const mx=Math.max(...a.map(r=>r.net),1);
  $('n_bars').innerHTML=a.map(r=>{
   let inner,lab;
@@ -486,7 +486,7 @@ R.comp=function(){
   h+=totRow('Stream net (kg)',x=>k0(sum(x,r=>r.kg)));}
  h+='</tbody></table>';
  $('c_mat').innerHTML=cats.length?h:'<div class="note">Nothing for these filters.</div>';
- $('c_n1').textContent=gwS?'General waste: composition of the general waste presented on the audit night, shown for the site as a whole.':'Share of the stream net kg. Click a stream above to switch.';
+ $('c_n1').innerHTML=gwS?'This table shows what the general waste presented on the audit night was made of, for the whole site.':'Each figure is the material\'s share of the operator\'s stream (net kg).<br>Click a stream above to switch.';
  // operator bars: material categories (default) or correct stream; All operators combined at the bottom
  $('c_view').querySelectorAll('[data-cv]').forEach(b=>{b.classList.toggle('on',b.dataset.cv===compView);b.onclick=()=>{compView=b.dataset.cv;R.comp();};});
  const rowsFor=(gwS?[]:ops.map(o=>[esc(opn(o)),c.filter(x=>x.operator===o)])).concat([[`<b>All operators combined</b>`,c]]);
@@ -503,14 +503,14 @@ R.comp=function(){
   $('c_ops').innerHTML=hdr+rowsFor.map(([lab,x])=>{const t=sum(x,r=>r.kg);if(!t)return '';
    const v=grs.map(g=>({g,v:sum(x.filter(r=>mgOf(MAT(r.category))===g.i),r=>r.kg)/t})).filter(q=>q.v>0);const [a,k]=ak(x);
    return row(lab,v.map(q=>seg(q.v,q.g.col,q.g.name)).join(''),a,k);}).join('');
-  $('c_n2').textContent='Colours group the materials: yellow = mixed recycling material (paper and cardboard, rigid plastics, non-CDS glass, metals), teal = CDS containers, green = food and organics, amber = paper towel, soft plastics and composites (no current stream; dry waste candidates), red = other non-recyclables, liquids and compostable packaging. Non-CDS glass found in mixed recycling stays there. Found in CDS or general waste, its correct stream is CDS.';
+  $('c_n2').innerHTML='Each bar shows what the operator\'s stream was made of, grouped by colour.<br>Yellow: mixed recycling material (paper and cardboard, rigid plastics, non-CDS glass, metals).<br>Teal: CDS containers. Green: food and organics.<br>Amber: paper towel, soft plastics and composites. There is no current stream for these. They could go to a dry waste stream.<br>Red: other non-recyclables, liquids and compostable packaging.';
  }else{
   const css=STS.filter(z=>c.some(r=>csOf(r)===z));
   $('c_leg').innerHTML=css.map(z=>`<span><i style="background:${COL[z]}"></i>${LAB[z]}</span>`).join('')+(gwS?`<span><i class="wsw" style="background-color:#8A8A8A"></i>Belongs in another stream</span>`:'');
   $('c_ops').innerHTML=hdr+rowsFor.map(([lab,x])=>{const t=sum(x,r=>r.kg);if(!t)return '';let bar='';
    [true,false].forEach(ok=>css.forEach(z=>{const v=sum(x.filter(r=>accOf(r)===ok&&csOf(r)===z),r=>r.kg)/t;if(v>0)bar+=seg(v,COL[z],(ok?'':'Contamination, correct stream ')+LAB[z],!ok);}));
    const [a,k]=ak(x);return row(lab,bar,a,k);}).join('');
-  $('c_n2').textContent=gwS?'Colour = the stream each material should go to; hatched = belongs in another stream.':'Accepted first, then contamination (hatched); colour = the stream each material should go to under the current contracts. Non-CDS glass found in mixed recycling stays there. Found in CDS or general waste, its correct stream is CDS.';
+  $('c_n2').innerHTML=gwS?'The colour is the stream each material should go to.<br>The hatched part belongs in another stream.':'Each bar shows the accepted material first, then the contamination (hatched).<br>The colour is the stream each material should go to under the current contracts.<br>Non-CDS glass found in mixed recycling stays there. Found in CDS or general waste, its correct stream is CDS.';
  }
  fitLabels($('c_ops'));
 };
@@ -524,15 +524,15 @@ const toLab=(s,dry)=>dry?'Could be: Dry waste':'Should be: '+LAB[s];
 let flowView='night';
 const MV=D.mfa_views&&D.mfa_views.length?D.mfa_views:null; // rows {view:'12m'|'week', side:'current'|'should', stream, tonnes, m3, share, bin_size, pickups, unit, note}
 const FNOTE={night:'',
- '12m':'12 months, December 2025 to November 2026. Left: tonnes as collected; right: the same tonnes moved to the stream each material should go to, using the audit night composition of each stream. m³ = loose volume at the audit night density. One-off general waste skips (7.8 t) are not shown.',
- week:'Weekly average of the 12 months. Bins picked up = tonnes over the 12-month average weight per bin (same fill assumed on the right). Mixed recycling compactor: current lifts are actual; should-be lifts assume a full lift of 2.9 t (75% of the heaviest mixed recycling lift that went to Visy in the 12 months, 3.9 t on 16 February 2026; two isolated heavier lifts, 4.4 t and 5.9 t, left out). Taking food out also lowers the weight per lift.'};
+ '12m':'12 months, December 2025 to November 2026.<br>Left: tonnes as collected. Right: the same tonnes moved to the stream each material should go to, based on the audit night composition of each stream.<br>m³: loose volume at the audit night density. One-off general waste skips (7.8 t) are not shown.',
+ week:'Weekly average of the 12 months.<br>Bins picked up: tonnes divided by the 12-month average weight per bin. The same fill is assumed on the right.<br>Mixed recycling compactor: current lifts are actual. Should-be lifts assume a full lift of 2.9 t, which is 75% of the heaviest mixed recycling lift that went to Visy in the 12 months (3.9 t on 16 February 2026). Two isolated heavier lifts (4.4 t and 5.9 t) are left out. Taking food out also lowers the weight per lift.'};
 const mvRow=(v,side,st)=>MV&&MV.find(r=>r.view===v&&r.side===side&&r.stream===st);
 const LABC={'Mixed Recycling':'#A98700'};
 document.querySelectorAll('[data-setup]').forEach(b=>b.onclick=()=>{setup=b.dataset.setup;document.querySelectorAll('[data-setup]').forEach(x=>x.classList.toggle('on',x===b));R.flow();});
 const ANN=(()=>{const A=D.annual,t=sum(A,r=>r.tonnes_12m),adj=sum(A,r=>r.adjusted_recycled_t);return {t,raw:sum(A,r=>r.raw_recycled_t),adj,pot:sum(A,r=>r.potential_recycled_t),dry:sum(A,r=>r.potential_dry_t),act:sum(A,r=>r.tonnes_12m*N(r.actual_weight_share))};})();
 R.flow=function(){
  const Fp=F.flow, up=setup==='dry';
- if(!$('f_note').dataset.base)$('f_note').dataset.base=$('f_note').textContent;$('f_note').textContent=flowView==='night'?$('f_note').dataset.base:FNOTE[flowView];
+ if(!$('f_note').dataset.base)$('f_note').dataset.base=$('f_note').innerHTML;$('f_note').innerHTML=flowView==='night'?$('f_note').dataset.base:FNOTE[flowView];
  $('f_t').textContent=flowView==='night'?'Where each material was, and where it should go':flowView==='12m'?'12 months: each stream as collected, and as it should be':'Weekly average: each stream as collected, and as it should be';
  $('f_view').querySelectorAll('[data-fv]').forEach(b=>{const v=b.dataset.fv;b.disabled=v!=='night'&&!MV;b.title=b.disabled?'Figures being finalised':'';b.classList.toggle('on',v===flowView);b.onclick=()=>{if(!b.disabled){flowView=v;R.flow();}};});
  const mf=D.material_flow.filter(r=>inF(Fp.op,r.operator)&&inF(Fp.st,r.original_stream)&&r.kg>0);
@@ -592,8 +592,8 @@ R.flow=function(){
  $('f_mat').innerHTML=`<thead><tr><th>Was in</th>${STS.map(s=>`<th>→ ${SH[s]==='Organics'?'Org':SH[s]}</th>`).join('')}${up?'<th>→ Dry</th>':''}<th>Total</th><th>Right</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${dot(r.s)}${SH[r.s]==='Organics'?'Org':SH[r.s]}</td><td>${z(r.mr)}</td><td>${z(r.cds)}</td><td>${z(r.org)}</td><td>${z(r.pc)}</td><td>${z(r.gw)}</td>${up?`<td>${z(r.dry)}</td>`:''}<td>${k0(r.t)}</td><td class="${r.right<0.85?'red':''}">${pct(r.right)}</td></tr>`).join('')}</tbody>`;
  // rates
  const kp=(l,v,n,big)=>`<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:5px 0;border-bottom:1px solid #f1f0ec"><div style="font-size:12px">${l}<div style="font-size:10.5px;color:var(--mid);line-height:1.3">${n}</div></div><b style="font-size:${big?26:22}px;font-weight:500;color:var(--teal)">${v}</b></div>`;
- $('f_rates').innerHTML=kp('Raw Landfill Diversion Rate',pct(ANN.raw/ANN.t),'As reported by the contractors.')+kp('Audited Landfill Diversion Rate',pct(ANN.adj/ANN.t),'Loads tipped as general waste count as landfill; audit contamination taken out.',1)
-  +kp(`Potential Landfill Diversion Rate (${up?'upgraded':'current'} set-up)`,pct((up?ANN.dry:ANN.pot)/ANN.t),up?'If everything went in the right bin and SOH added a dry waste stream (waste-to-energy or PEF).':'If everything went in the right bin under the current contracts.');
+ $('f_rates').innerHTML=kp('Raw Landfill Diversion Rate',pct(ANN.raw/ANN.t),'As reported by the contractors.')+kp('Audited Landfill Diversion Rate',pct(ANN.adj/ANN.t),'Loads tipped as general waste count as landfill. Audit contamination is taken out.',1)
+  +kp(`Potential Landfill Diversion Rate (${up?'upgraded':'current'} set-up)`,pct((up?ANN.dry:ANN.pot)/ANN.t),up?'If everything went in the right bin and SOH added a dry waste stream sent to a dry waste facility.':'If everything went in the right bin under the current contracts.');
  const f=up?'recoverable_share_dry':'recyclable_share_night';
  $('f_prr').innerHTML='<div style="display:grid;grid-template-columns:1fr 1fr;gap:0 20px">'+D.annual.filter(r=>STS.includes(r.stream)&&inF(Fp.st,r.stream)).sort((a,b)=>STS.indexOf(a.stream)-STS.indexOf(b.stream)).map(r=>`<div class="kl"><span>${stTag(r.stream)}</span><b>${pct(N(r[f]))}</b></div>`).join('')+'</div>';
 };
@@ -620,12 +620,12 @@ R.annual=function(){
  $('a_tab').innerHTML=h;
  // loads summary
  const LD=D.loads.filter(r=>inF(sel,r.stream)), lt=sum(LD,r=>r.weight_kg), bad=LD.filter(r=>r.reporting==='Incorrect'), calc=sum(LD.filter(r=>r.weighing_method!=='Actual Weight'),r=>r.weight_kg);
- $('a_lsum').innerHTML=`<b>${LD.length.toLocaleString('en-AU')} collections</b> (${k1(lt/1000)} t): ${k1(sum(LD,r=>r.recycling_kg)/1000)} t recycled, ${k1(sum(LD,r=>r.landfill_kg)/1000)} t to landfill; ${lt?pct(calc/lt):'0%'} of the tonnes are calculated, not weighed.${bad.length?` <b class="red">${bad.length} mixed recycling lifts (${k1(sum(bad,r=>r.weight_kg)/1000)} t) were reported as recycling but tipped as general waste at a transfer station.</b>`:''}`;
+ $('a_lsum').innerHTML=`<b>${LD.length.toLocaleString('en-AU')} collections</b> (${k1(lt/1000)} t): ${k1(sum(LD,r=>r.recycling_kg)/1000)} t recycled, ${k1(sum(LD,r=>r.landfill_kg)/1000)} t to landfill. ${lt?pct(calc/lt):'0%'} of the tonnes are calculated, not weighed.${bad.length?` <b class="red">${bad.length} mixed recycling lifts (${k1(sum(bad,r=>r.weight_kg)/1000)} t) were reported as recycling but tipped as general waste at a transfer station.</b>`:''}`;
  // calendar
  const box=$('a_cal');
  if(sel.length!==1){$('a_calt').textContent='Collection calendar';box.innerHTML='<div class="ph" style="height:100%;border-radius:8px;font-size:13px">Pick one stream in Streams above to see its calendar:<br>every collection of the 12 months, day by day.</div>';return;}
  const s=sel[0],isMR=s==='Mixed Recycling',L=LD.slice().sort((a,b)=>a.date.localeCompare(b.date));
- $('a_calt').innerHTML=`${stTag(s)}: ${isMR?'every compactor lift':'every collection'}, December 2025 to November 2026 <span style="font-weight:400;font-size:11px;color:var(--mid)">· ${isMR?'marker size = tonnes in the lift':'darker = more kg that day'}</span>`;
+ $('a_calt').innerHTML=`${stTag(s)}: ${isMR?'every compactor lift':'every collection'}, December 2025 to November 2026 <span style="font-weight:400;font-size:11px;color:var(--mid)">· ${isMR?'a bigger dot means a heavier lift':'a darker square means more kg that day'}</span>`;
  const cls=r=>isMR?(r.reported_contaminated==='Y'?'rep':/visy/i.test(r.facility)?'mrf':'unrep'):(r.outcome==='Recycling'?'rec':'land');
  const W=box.clientWidth||1000,H=(box.clientHeight||300)-24,lw=70,lg=8,cw=(W-lw-10)/31,rh=(H-lg-18)/12;
  const day={};L.forEach(r=>{const k=r.date;(day[k]=day[k]||[]).push(r);});
@@ -661,7 +661,7 @@ R.photos=function(){
  $('p_cat').innerHTML=`<span style="font-size:12px;color:var(--mid);margin-right:2px">Result</span>`+['',...PCAT.filter(c=>PH.some(p=>p.cat===c))].map(c=>`<button class="chip ${c===pcat?'on':''}" data-pc="${c}">${c?`<i style="background:${c==='Contamination'?'#B42318':c==='Accepted'?'#00A2A6':'#A5A5A5'}"></i>${c}`:'All'}</button>`).join('');
  $('p_cat').querySelectorAll('[data-pc]').forEach(b=>b.onclick=()=>{pcat=b.dataset.pc;ppage=0;R.photos();});
  const L=PH.filter(p=>inF(Fp.op,p.op)&&inF(Fp.st,p.st)&&inF(Fp.mat,p.mat)&&(!pcat||p.cat===pcat)).sort((a,b)=>pOrd(STS,a.st)-pOrd(STS,b.st)||pOrd(PCAT,a.cat)-pOrd(PCAT,b.cat)||pOrd(OPS,a.op)-pOrd(OPS,b.op)||a.mat.localeCompare(b.mat)||a.n-b.n);
- $('p_sum').innerHTML=`<b>${L.length} of ${PH.length} photos</b> <span style="color:var(--mid)">· click a photo to enlarge; ← → move between photos</span>`;
+ $('p_sum').innerHTML=`<b>${L.length} of ${PH.length} photos</b> <span style="color:var(--mid)">· Click a photo to enlarge it. Use the arrow keys to move between photos.</span>`;
  // pack stream sections into pages of PROWS photo rows
  const pages=[[]];let rows=0;
  [...new Set(L.map(p=>p.st))].forEach(s=>{let v=L.filter(p=>p.st===s),part=0;
@@ -701,14 +701,14 @@ R.ver=function(){
  const T=s=>sum(D.annual.filter(r=>r.stream===s||(s==='General Waste'&&r.stream==='General Waste (one-off skip)')),r=>r.tonnes_12m);
  const S=VST.map(s=>{const r=VD.find(x=>x.stream===s)||{},ms=r.months||[],np=ms.filter(m=>m.disc!=null&&m.disc<=PASS).length;return {s,r,has:ms.length>0,np,n:ms.filter(m=>m.disc!=null).length,ok:np>0,t:T(s)};});
  const tot=ANN.t,vt=sum(S.filter(x=>x.ok),x=>x.t),sc=vt/tot;
- $('v_take').innerHTML=`Final verification score <b class="ok">${pct(sc)}</b>: ${S.filter(x=>x.ok).map(x=>(x.s==='CDS'?'CDS':LAB[x.s].toLowerCase())).join(', ').replace(/, ([^,]*)$/,' and $1')} are verified (at least one month passing); ${S.filter(x=>!x.ok).map(x=>(x.s==='CDS'?'CDS':LAB[x.s].toLowerCase())).join(' and ')} fail because there is no second source to check them against.`;
- $('v_cards').innerHTML=`<div class="vc" style="--bc:var(--teal);background:#F2FAFA"><div class="t">Final verification score</div><div class="m">Verified tonnes / total tonnes</div><div class="sc"><b style="font-size:40px">${pct(sc)}</b></div><div class="src">${k1(vt)} t of ${k1(tot)} t verified<br><span>12 months, weighted by each stream's tonnes</span></div></div>`+
+ $('v_take').innerHTML=`Final verification score <b class="ok">${pct(sc)}</b>: ${S.filter(x=>x.ok).map(x=>(x.s==='CDS'?'CDS':LAB[x.s].toLowerCase())).join(', ').replace(/, ([^,]*)$/,' and $1')} are verified (at least one month passing). ${(t=>t.charAt(0).toUpperCase()+t.slice(1))(S.filter(x=>!x.ok).map(x=>(x.s==='CDS'?'CDS':LAB[x.s].toLowerCase())).join(' and '))} fail because there is no second source to check them against.`;
+ $('v_cards').innerHTML=`<div class="vc" style="--bc:var(--teal);background:#F2FAFA"><div class="t">Final verification score</div><div class="m">Verified tonnes divided by total tonnes</div><div class="sc"><b style="font-size:40px">${pct(sc)}</b></div><div class="src">${k1(vt)} t of ${k1(tot)} t verified<br><span>12 months, weighted by each stream's tonnes</span></div></div>`+
   S.map(x=>{const bc=x.ok?'#00A2A6':'#B42318';return `<div class="vc" style="--bc:${bc}"><div class="t">${stTag(x.s)}</div><div class="m">${x.has?metL(x.r.metric)+' · '+esc(x.r.primary_source)+' vs '+esc(x.r.secondary_source):'No secondary source'}</div>
    <div class="sc"><span class="vb ${x.ok?'pass':'fail'}" style="font-size:13px;padding:2px 12px">${x.ok?'Verified':'Fail'}</span><b style="font-size:22px;margin-left:auto">${x.ok?'100%':'0%'}</b></div>
    <div class="src">${x.has?`${x.np} of ${x.n} months pass`:(x.s==='General Waste'?'Not weighed on the onsite scale':'Bales are counted, not weighed')}<br><span>Weight in the score:</span> <b>${k1(x.t)} t</b> (${pct(x.t/tot)})${x.s==='General Waste'?'<br><span>incl. one-off skips</span>':''}</div></div>`;}).join('');
  // monthly breakdown
  const months=[...new Set(chk.flatMap(r=>r.months.map(m=>m.month)))].sort();
- $('v_mon').innerHTML=`<thead><tr><th>Check</th>${months.map(m=>`<th>${MLAB(m)}</th>`).join('')}<th>Months passing</th><th style="color:var(--mid)">Weighted, 12 months</th></tr></thead><tbody>`+chk.map((r,i)=>`<tr data-vi="${i}" class="${i===vSel?'on':''}"><td>${stTag(r.stream)} <span style="color:var(--mid)">${metL(r.metric).toLowerCase()}</span></td>${months.map(m=>{const x=r.months.find(q=>q.month===m);if(!x||x.disc==null)return '<td style="color:#bbb">–</td>';const bb=BAND[bandOf(x.disc)];return `<td class="c" style="background:${bb[1]}" title="${MLAB(m)}: primary ${unitV(r.metric,x.primary)}, secondary ${unitV(r.metric,x.secondary)}">${pct(x.disc)}</td>`;}).join('')}<td><b class="ok">${r.months.filter(m=>m.disc!=null&&m.disc<=PASS).length} of ${r.months.filter(m=>m.disc!=null).length}</b></td><td style="color:var(--mid)">${pct(r.score)}</td></tr>`).join('')+'</tbody>';
+ $('v_mon').innerHTML=`<thead><tr><th>Check</th>${months.map(m=>`<th>${MLAB(m)}</th>`).join('')}<th>Months passing</th><th style="color:var(--mid)">12-month discrepancy</th></tr></thead><tbody>`+chk.map((r,i)=>`<tr data-vi="${i}" class="${i===vSel?'on':''}"><td>${stTag(r.stream)} <span style="color:var(--mid)">${metL(r.metric).toLowerCase()}</span></td>${months.map(m=>{const x=r.months.find(q=>q.month===m);if(!x||x.disc==null)return '<td style="color:#bbb">–</td>';const bb=BAND[bandOf(x.disc)];return `<td class="c" style="background:${bb[1]}" title="${MLAB(m)}: primary ${unitV(r.metric,x.primary)}, secondary ${unitV(r.metric,x.secondary)}">${pct(x.disc)}</td>`;}).join('')}<td><b class="ok">${r.months.filter(m=>m.disc!=null&&m.disc<=PASS).length} of ${r.months.filter(m=>m.disc!=null).length}</b></td><td style="color:var(--mid)">${pct(r.score)}</td></tr>`).join('')+'</tbody>';
  $('v_mon').querySelectorAll('[data-vi]').forEach(t=>t.onclick=()=>{vSel=+t.dataset.vi;R.ver();});
  // chart: primary vs secondary by month, discrepancy on top
  const r=chk[vSel]; if(!r){$('v_chart').innerHTML='';return;}
